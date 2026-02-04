@@ -1,7 +1,7 @@
-"use client"; // must be first line
+"use client"; // 🔹 Must be first line
 
-import GlowCardsWrapper from "./helper/GlowCardsWrapper";
+import GlowCardsWrapper from "./GlowCardsWrapper";
 
 export default function GlowCardsSection() {
-  return <GlowCardsWrapper />;
+  return <GlowCardsWrapper identifier="main" />;
 }

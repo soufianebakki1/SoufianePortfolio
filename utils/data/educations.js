@@ -12,10 +12,10 @@ export const educations = [
   institution: "Ileic",
 },
 
-  //{
-   // id: 3,
-   // title: "Secondary School Certificate",
-   // duration: "2008 - 2018",
-   // institution: "Baitus Saif Islamia Madrasah",
-//  }
+  {
+    id: 3,
+    title: "Intership ",
+    duration: "20025 - 2026 (6 Monthe)",
+    institution: "EZZABTP",
+  }
 ]

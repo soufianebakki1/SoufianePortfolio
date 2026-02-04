@@ -15,6 +15,24 @@ function ContactForm() {
     message: "",
   });
 
+
+  const handleChange = (e) => {
+  const { name, value } = e.target;
+
+  setUserInput((prev) => ({
+    ...prev,
+    [name]: value,
+  }));
+
+  if (name === "email") {
+    setError((prev) => ({
+      ...prev,
+      email: !isValidEmail(value),
+    }));
+  }
+};
+
+
   const checkRequired = () => {
     if (userInput.email && userInput.message && userInput.name) {
       setError({ ...error, required: false });
@@ -54,78 +72,82 @@ function ContactForm() {
   };
 
   return (
-    <div>
-      <p className="font-medium mb-5 text-[#16f2b3] text-xl uppercase">Contact with me</p>
-      <div className="max-w-3xl text-white rounded-lg border border-[#464c6a] p-3 lg:p-5">
-        <p className="text-sm text-[#d3d8e8]">{"If you have any questions or concerns, please don't hesitate to contact me. I am open to any work opportunities that align with my skills and interests."}</p>
-        <div className="mt-6 flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <label className="text-base">Your Name: </label>
-            <input
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
-              type="text"
-              maxLength="100"
-              required={true}
-              onChange={(e) => setUserInput({ ...userInput, name: e.target.value })}
-              onBlur={checkRequired}
-              value={userInput.name}
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-base">Your Email: </label>
-            <input
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
-              type="email"
-              maxLength="100"
-              required={true}
-              value={userInput.email}
-              onChange={(e) => setUserInput({ ...userInput, email: e.target.value })}
-              onBlur={() => {
-                checkRequired();
-                setError({ ...error, email: !isValidEmail(userInput.email) });
-              }}
-            />
-            {error.email && <p className="text-sm text-red-400">Please provide a valid email!</p>}
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-base">Your Message: </label>
-            <textarea
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
-              maxLength="500"
-              name="message"
-              required={true}
-              onChange={(e) => setUserInput({ ...userInput, message: e.target.value })}
-              onBlur={checkRequired}
-              rows="4"
-              value={userInput.message}
-            />
-          </div>
-          <div className="flex flex-col items-center gap-3">
-            {error.required && <p className="text-sm text-red-400">
-              All fiels are required!
-            </p>}
-            <button
-              className="flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-5 md:px-12 py-2.5 md:py-3 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold"
-              role="button"
-              onClick={handleSendMail}
-              disabled={isLoading}
-            >
-              {
-                isLoading ?
-                <span>Sending Message...</span>:
-                <span className="flex items-center gap-1">
-                  Send Message
-                  <TbMailForward size={20} />
-                </span>
-              }
-            </button>
-          </div>
+    <section id="contact" className="relative py-12 lg:py-24">
+  <div className="max-w-3xl mx-auto px-4">
+    <h2 className="text-3xl font-bold text-center text-white mb-8">
+      Contact <span className="text-pink-500">Me</span>
+    </h2>
+    
+    <div className="from-[#0d1224] border-[#1b2c68a0] relative rounded-lg border bg-gradient-to-r to-[#0a0d37] p-6 lg:p-8">
+      <p className="font-medium mb-5 text-[#16f2b3] text-xl uppercase">
+        Contact with me
+      </p>
+      
+      <form onSubmit={handleSendMail} className="space-y-6">
+        {/* Name / Company */}
+        <div>
+          <label htmlFor="name" className="block text-white mb-2">Name or Company Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value={userInput.name}
+            onChange={handleChange}
+            className="w-full px-4 py-3 bg-[#0d1224] border border-[#1b2c68a0] rounded-lg text-white focus:outline-none focus:border-pink-500 transition-colors"
+            placeholder="Your Name or Company"
+          />
         </div>
-      </div>
+
+        {/* Email */}
+        <div>
+          <label htmlFor="email" className="block text-white mb-2">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value={userInput.email}
+            onChange={handleChange}
+            className="w-full px-4 py-3 bg-[#0d1224] border border-[#1b2c68a0] rounded-lg text-white focus:outline-none focus:border-pink-500 transition-colors"
+            placeholder="your.email@example.com"
+          />
+          {error.email && (
+            <p className="text-red-500 text-sm mt-2">Please enter a valid email</p>
+          )}
+        </div>
+
+        {/* Message */}
+        <div>
+          <label htmlFor="message" className="block text-white mb-2">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            value={userInput.message}
+            onChange={handleChange}
+            className="w-full px-4 py-3 bg-[#0d1224] border border-[#1b2c68a0] rounded-lg text-white focus:outline-none focus:border-pink-500 transition-colors resize-none"
+            placeholder="Your message..."
+          ></textarea>
+        </div>
+
+        {/* General error */}
+        {error.required && (
+          <p className="text-red-500 text-sm">All fields are required</p>
+        )}
+
+        {/* Submit Button */}
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 to-violet-600 py-3 rounded-lg text-white font-semibold uppercase tracking-wider transition-all duration-300 hover:from-violet-600 hover:to-pink-500 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {isLoading ? 'Sending...' : 'Send Message'}
+          <TbMailForward size={20} />
+        </button>
+      </form>
     </div>
+  </div>
+</section>
   );
-};
+}
 
 export default ContactForm;
